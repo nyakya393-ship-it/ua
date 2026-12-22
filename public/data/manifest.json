@@ -1,16 +1,19 @@
 {
   "formatVersion": 1,
-  "dataVersion": "0.2.0",
+  "dataVersion": "0.3.0",
   "gameVersion": "Ver.12.0.0 (source article reference)",
   "updatedAt": "2026-12-22",
   "datasets": {
     "weapons": {
       "path": "weapons/weapons.json",
       "count": 23,
-      "status": "reference",
+      "status": "fallback-reference",
       "sourceIds": [
+        "statink-weapon-api",
         "gamedictionaly-weapon-list"
-      ]
+      ],
+      "liveSource": "https://stat.ink/api/v3/weapon",
+      "cache": "IndexedDB"
     }
   }
 }
