@@ -16,6 +16,7 @@ export default function WeaponCatalog({items,favorites,onFavorite,loadMessage=''
  const toggleCompare=(id:string)=>setCompare(old=>old.includes(id)?old.filter(x=>x!==id):old.length<3?[...old,id]:old);
  const moveDetail=(direction:-1|1)=>{if(detailIndex<0||!filtered.length)return;const next=filtered[(detailIndex+direction+filtered.length)%filtered.length];setDetail(next)};
  return <section className="stack weapon-catalog">
+  <div className="weapon-load-status"><span>{loadMessage||"ブキデータを確認しています..."}</span><button onClick={onReload}>再読み込み</button></div>
   <div className="weapon-search"><label className="search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ブキ名で検索"/></label><button className={onlyFav?'filter-active':'filter-button'} onClick={()=>setOnlyFav(v=>!v)}><Heart size={16}/>お気に入り</button></div>
   <div className="weapon-filters"><label>ブキ種<select value={type} onChange={e=>setType(e.target.value)}>{types.map(x=><option key={x}>{x}</option>)}</select></label><label>サブ<select value={sub} onChange={e=>setSub(e.target.value)}>{subs.map(x=><option key={x}>{x}</option>)}</select></label><label>スペシャル<select value={special} onChange={e=>setSpecial(e.target.value)}>{specials.map(x=><option key={x}>{x}</option>)}</select></label></div>
   <div className="weapon-toolbar"><span>{filtered.length} 件表示</span><div className="toggle"><button className={view==='card'?'sel':''} onClick={()=>setView('card')}>カード</button><button className={view==='list'?'sel':''} onClick={()=>setView('list')}>リスト</button></div></div>
