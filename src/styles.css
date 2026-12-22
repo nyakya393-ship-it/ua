@@ -88,3 +88,16 @@
 .roulette-history small{font-size:9px;color:#999}
 .roulette-history time{font-size:9px;color:#999;white-space:nowrap}
 @media(max-width:600px){.exclusion-list{grid-template-columns:1fr}.roulette-history{align-items:flex-start}.roulette-history time{white-space:normal;text-align:right;max-width:110px}}
+
+/* Roulette result: full-width weapon image panel */
+.roulette-page{max-width:none;width:100%}
+.roulette-result{width:100%;max-width:none;display:grid;justify-items:center;gap:12px;padding:clamp(18px,3vw,32px)}
+.roulette-result-art{width:100%;min-height:clamp(190px,28vw,300px);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(125deg,#fff0e6,#fce1d3 48%,#e3f5f0)}
+.roulette-result-art img{width:min(58%,360px);height:clamp(160px,24vw,260px);object-fit:contain;filter:drop-shadow(0 12px 14px #0002)}
+.roulette-result-art span{position:absolute;right:12px;bottom:10px;padding:5px 8px;border-radius:6px;background:#ffffffc9;color:#755b4d;font-size:9px;font-weight:700}
+.roulette-result>b{font-size:clamp(24px,4vw,38px);text-align:center;line-height:1.3}
+.roulette-result>span{font-size:12px}
+.roulette-image-credit{font-size:9px;color:var(--muted);text-decoration:underline}
+:root[data-theme=dark] .roulette-result-art{background:linear-gradient(125deg,#49352d,#3b4542 52%,#34394d)}
+:root[data-theme=dark] .roulette-result-art span{background:#242424c9;color:#ddd}
+@media(max-width:600px){.roulette-result{padding:14px}.roulette-result-art{min-height:190px}.roulette-result-art img{width:72%;height:165px}}
