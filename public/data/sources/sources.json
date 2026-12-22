@@ -1,5 +1,15 @@
 [
   {
+    "id": "statink-weapon-api",
+    "name": "stat.ink API - Splatoon 3 武器データ",
+    "url": "https://stat.ink/api-info/weapon3?_lang_=ja-JP",
+    "type": "community-data-api",
+    "licenseStatus": "api-available-terms-review",
+    "reuseStatus": "attribution-required-review",
+    "checkedAt": "2026-12-22",
+    "notes": "日本語のブキ名・ブキ種・サブ・スペシャル・射程の目安を取得するための参照元。アプリはAPIレスポンスを端末内IndexedDBへキャッシュし、次回以降のオフライン表示に利用する。データの正確性・利用条件は継続確認し、性能値の未収録項目は補完しない。"
+  },
+  {
     "id": "nintendo-official",
     "name": "Nintendo公式 Splatoon 3 武器・ギア情報",
     "url": "https://www.nintendo.com/jp/switch/av5ja/customize/index.html",
