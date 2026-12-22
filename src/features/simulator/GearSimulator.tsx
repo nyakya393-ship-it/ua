@@ -1,0 +1,25 @@
+import{useMemo,useState}from'react';import{Copy,GitCompare,Save,Trash2,X}from'lucide-react';import type{Build,Slot}from'../../types';
+type Props={build:Build;setBuild:(value:Build|((old:Build)=>Build))=>void;builds:Build[];onSave:()=>void;onDelete:(id:string)=>void};
+const common=['インク効率アップ（メイン）','インク効率アップ（サブ）','インク回復力アップ','ヒト移動速度アップ','イカダッシュ速度アップ','スペシャル増加量アップ','スペシャル減少量ダウン','スペシャル性能アップ','復活時間短縮','スーパージャンプ時間短縮','サブ性能アップ','相手インク影響軽減','サブ影響軽減','アクション強化'];
+const mainOnly=['スタートダッシュ','ラストスパート','逆境強化','カムバック','イカニンジャ','リベンジ','サーマルインク','ペナルティアップ','追加ギアパワー倍化','受け身術','対物攻撃力アップ','ステルスジャンプ'];
+const gp=(s:Slot)=>s.abilities.reduce((n,a,i)=>n+(a?(i===0?10:3):0),0);
+export default function GearSimulator({build,setBuild,builds,onSave,onDelete}:Props){
+ const[selected,setSelected]=useState<string[]>([]);const[compareOpen,setCompareOpen]=useState(false);
+ const total=build.slots.reduce((n,s)=>n+gp(s),0);
+ const setName=(name:string)=>setBuild(b=>({...b,name}));
+ const setAbility=(slotId:string,index:number,value:string)=>setBuild(b=>({...b,slots:b.slots.map(s=>s.id===slotId?{...s,abilities:s.abilities.map((a,i)=>i===index?value:a)}:s)}));
+ const duplicate=()=>{const copy={...build,id:crypto.randomUUID(),name:build.name+' のコピー',slots:build.slots.map(s=>({...s,id:s.id,abilities:[...s.abilities]})),updatedAt:new Date().toISOString()};setBuild(copy)};
+ const compared=useMemo(()=>builds.filter(b=>selected.includes(b.id)),[builds,selected]);
+ return <section className="stack gear-simulator">
+  <div className="gear-sim-intro"><div><small>GEAR POWER BUILDER</small><h2>ギア構成を組み立てよう</h2><p>3つのギアにメイン・サブ能力をセットして、GPを自動集計。</p></div><div className="gear-total"><small>合計ギアパワー</small><b>{total}<i> / 57 GP</i></b></div></div>
+  <div className="gear-build-toolbar"><label className="field">構成名<input value={build.name} onChange={e=>setName(e.target.value)} maxLength={40}/></label><div className="gear-actions"><button className="primary" onClick={onSave}><Save size={16}/>保存</button><button className="secondary" onClick={duplicate}><Copy size={16}/>複製</button></div></div>
+  <div className="gear-slots">{build.slots.map((slot,index)=><article className={'gear-piece gear-piece-'+slot.id} key={slot.id}>
+   <div className="gear-piece-head"><div className="gear-piece-icon">{index===0?'HEAD':index===1?'CLOTHES':'SHOES'}</div><div><small>GEAR {String(index+1).padStart(2,'0')}</small><h3>{slot.label}</h3></div><b>{gp(slot)} <small>GP</small></b></div>
+   <div className="gear-ability-grid">{slot.abilities.map((ability,i)=><label className={'gear-ability '+(i===0?'main-ability':'sub-ability')} key={i}><span>{i===0?'メインギアパワー':'サブギアパワー'} <b>+{i===0?10:3} GP</b></span><select value={ability} onChange={e=>setAbility(slot.id,i,e.target.value)}><option value="">未設定</option>{(i===0?[...common,...mainOnly]:common).map(x=><option key={x} value={x}>{x}</option>)}</select></label>)}</div>
+   <div className="gear-piece-foot"><span>メイン 10 GP</span><span>サブ 1枠 3 GP</span></div>
+  </article>)}</div>
+  <div className="gear-sim-note">GPはメイン10・サブ3で集計します。メイン専用ギアパワーはサブ枠に設定できません。効果量・減衰・上限は検証済み計算式が揃うまで表示しません。</div>
+  {builds.length>0&&<section className="stack"><div className="sectionhead"><h3>保存したギア構成</h3><small>{builds.length} 件</small></div><div className="gear-saved-list">{builds.map(b=><article className="gear-saved" key={b.id}><label><input type="checkbox" checked={selected.includes(b.id)} onChange={e=>setSelected(old=>e.target.checked?(old.length<3?[...old,b.id]:old):old.filter(x=>x!==b.id))} disabled={!selected.includes(b.id)&&selected.length>=3}/><span><b>{b.name}</b><small>{b.slots.reduce((n,s)=>n+gp(s),0)} GP ・ {new Date(b.updatedAt).toLocaleDateString('ja-JP')}</small></span></label><div><button onClick={()=>setBuild({...b,slots:b.slots.map(s=>({...s,abilities:[...s.abilities]}))})}>編集</button><button className="icon-danger" onClick={()=>onDelete(b.id)} aria-label={b.name+'を削除'}><Trash2 size={16}/></button></div></article>)}</div><div className="gear-saved-actions"><span>比較する構成を最大3件選択</span><button className="secondary" disabled={selected.length<2} onClick={()=>setCompareOpen(true)}><GitCompare size={16}/>比較 ({selected.length}/3)</button></div></section>}
+  {compareOpen&&<div className="gear-compare-backdrop" onClick={()=>setCompareOpen(false)}><section className="gear-compare" onClick={e=>e.stopPropagation()}><header><h3>ギア構成の比較</h3><button onClick={()=>setCompareOpen(false)}><X/></button></header><div className="gear-compare-grid"><div className="gear-compare-row gear-compare-label"><b>ギアパワー</b>{compared.map(b=><b key={b.id}>{b.name}</b>)}</div>{['アタマ','フク','クツ'].map((label,i)=><div className="gear-compare-row" key={label}><b>{label}</b>{compared.map(b=><span key={b.id}>{b.slots[i]?.abilities.map((a,j)=>a? a+'（'+(j===0?10:3)+'）':'').filter(Boolean).join('、')||'未設定'}</span>)}</div>)}<div className="gear-compare-row"><b>合計GP</b>{compared.map(b=><strong key={b.id}>{b.slots.reduce((n,s)=>n+gp(s),0)} GP</strong>)}</div></div></section></div>}
+ </section>
+}
