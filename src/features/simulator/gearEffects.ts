@@ -63,5 +63,20 @@ export function calculateGearEffects(totals: Map<string, number>, weight: Weapon
       note: '通常時のイカダッシュ速度。イカニンジャ併用時の補正は未適用。'
     });
   }
+  const specialDownGp = totals.get('スペシャル減少量ダウン') ?? 0;
+  if (specialDownGp > 0) {
+    const x = curve(specialDownGp);
+    const exponent = Math.log(0.6) / Math.log(0.5);
+    const remaining = Math.max(0, 50 - 50 * Math.pow(x, exponent));
+    effects.push({
+      id: 'special-loss',
+      name: 'スペシャル減少量ダウン',
+      gp: specialDownGp,
+      lines: [
+        { label: 'デス時のゲージ減少量', value: fixed(remaining, 1) + '%', detail: 'ギアなし 50.0% / ' + fixed(50 - remaining, 1) + 'ポイント軽減' }
+      ],
+      note: '通常のデス時の参考値。復活ペナルティアップによる補正は未適用。'
+    });
+  }
   return effects;
 }
