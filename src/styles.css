@@ -203,3 +203,34 @@
 .weapon-art{overflow:hidden}
 .weapon-art img{display:block;width:100%;height:100%;object-fit:contain;padding:3px}
 .weapon-detail-art-large img{width:min(72%,390px);height:clamp(150px,24vw,250px);object-fit:contain;filter:drop-shadow(0 12px 14px #0002)}
+
+/* Gear analyzer-inspired weapon context and live build comparison */
+.gear-weapon-context,.gear-build-analysis{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:11px}
+.gear-weapon-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gear-weapon-title small{font-size:8px;letter-spacing:1.4px;color:var(--orange);font-weight:900}
+.gear-weapon-title h3{margin:3px 0 0;font-size:14px}
+.gear-weapon-title>span,.gear-weapon-context>p{font-size:9px;color:var(--muted)}
+.gear-weapon-context>select,.gear-build-analysis select{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.gear-weapon-selected{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--surface),#f36b32 6%)}
+.gear-weapon-selected img{width:62px;height:52px;object-fit:contain}
+.gear-weapon-selected>div{display:grid;gap:4px;min-width:0;flex:1}
+.gear-weapon-selected b{font-size:12px}
+.gear-weapon-selected small{font-size:9px;color:var(--muted);line-height:1.5}
+.gear-weapon-selected button{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:var(--panel);color:var(--muted);font-size:9px}
+.gear-weapon-context>p{margin:0;line-height:1.6}
+.gear-build-analysis>.sectionhead{align-items:center;gap:12px}
+.gear-build-analysis>.sectionhead>label{display:grid;gap:5px;min-width:180px;font-size:9px;color:var(--muted)}
+.gear-live-compare-head{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:10px}
+.gear-live-compare-head>div:not(.gear-compare-vs){display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+.gear-live-compare-head small{font-size:8px;color:var(--orange);font-weight:900;letter-spacing:1px}
+.gear-live-compare-head b{font-size:11px;overflow-wrap:anywhere}
+.gear-live-compare-head strong{font-size:20px;color:var(--orange);font-variant-numeric:tabular-nums}
+.gear-compare-vs{text-align:center;font-size:10px;color:var(--muted);font-weight:900}
+.gear-live-compare-table{display:grid;gap:0}
+.gear-live-compare-row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(58px,.7fr));gap:6px;align-items:center;padding:9px 5px;border-top:1px solid var(--line);font-size:10px}
+.gear-live-compare-row>*{min-width:0;overflow-wrap:anywhere}
+.gear-live-compare-row b,.gear-live-compare-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.gear-live-compare-row strong.positive{color:#25936f}.gear-live-compare-row strong.negative{color:#d36b43}.gear-live-compare-row strong.equal{color:var(--muted)}
+.gear-live-compare-row.header{color:var(--muted);font-size:9px;font-weight:800}
+.gear-analysis-empty{padding:14px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:10px;line-height:1.7}
+@media(max-width:560px){.gear-build-analysis>.sectionhead{align-items:stretch;flex-direction:column}.gear-build-analysis>.sectionhead>label{min-width:0}.gear-live-compare-head{grid-template-columns:1fr 26px 1fr;gap:5px}.gear-live-compare-head>div:not(.gear-compare-vs){padding:9px}.gear-live-compare-head strong{font-size:17px}.gear-live-compare-row{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(48px,.7fr));font-size:9px;gap:3px;padding:8px 2px}.gear-weapon-selected img{width:48px}.gear-weapon-selected small{font-size:8px}}
