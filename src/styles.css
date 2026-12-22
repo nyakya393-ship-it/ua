@@ -64,3 +64,27 @@
  .weapon-detail-bottom .modal-fav{padding:9px 10px;font-size:10px}
 }
 :root[data-theme=dark] .weapon-detail-art-large{background:linear-gradient(135deg,#49352d,#543a30);color:#ffb18b}
+
+/* Weapon roulette */
+.roulette-page{max-width:780px;margin-inline:auto}
+.roulette-stage{display:grid;justify-items:center;gap:12px;padding:24px 12px}
+.roulette-stage>p{font-size:11px;color:#999;margin:0}
+.roulette.spinning{animation:roulette-spin .85s cubic-bezier(.12,.72,.18,1) both}
+@keyframes roulette-spin{0%{transform:rotate(0) scale(.94)}65%{transform:rotate(900deg) scale(1.05)}100%{transform:rotate(1080deg) scale(1)}}
+.roulette-settings{display:grid;gap:14px}
+.roulette-settings h3{margin:0;font-size:14px}
+.roulette-exclusions{border:1px solid var(--line);border-radius:10px;padding:11px}
+.roulette-exclusions summary{cursor:pointer;font-size:11px;color:#777;font-weight:700}
+.exclusion-actions{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:10px;color:#999}
+.exclusion-actions button{border:0;background:none;color:var(--orange);font-size:10px}
+.exclusion-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
+.exclusion-list label{display:flex;align-items:center;gap:7px;font-size:10px;color:#777;min-width:0}
+.exclusion-list input,.check input{accent-color:var(--orange)}
+.draw:disabled{opacity:.55;cursor:wait}
+.roulette-result span{font-size:10px;color:#888;text-align:center}
+.roulette-result button{border:0;background:none;color:var(--orange);font-size:11px;font-weight:700}
+.roulette-history>div{display:grid;gap:5px;min-width:0}
+.roulette-history b{font-size:11px}
+.roulette-history small{font-size:9px;color:#999}
+.roulette-history time{font-size:9px;color:#999;white-space:nowrap}
+@media(max-width:600px){.exclusion-list{grid-template-columns:1fr}.roulette-history{align-items:flex-start}.roulette-history time{white-space:normal;text-align:right;max-width:110px}}
