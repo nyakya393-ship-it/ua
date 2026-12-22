@@ -1,1 +1,207 @@
-[]
+{
+  "version": 1,
+  "source": "https://stat.ink/api-info/stage3?_lang_=ja-JP",
+  "license": "CC BY 4.0",
+  "items": [
+    {
+      "id": "yunohana",
+      "name": "ユノハナ大渓谷",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "gonzui",
+      "name": "ゴンズイ地区",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "kinmedai",
+      "name": "キンメダイ美術館",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "mategai",
+      "name": "マテガイ放水路",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "namero",
+      "name": "ナメロウ金属",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "yagara",
+      "name": "ヤガラ市場",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "masaba",
+      "name": "マサバ海峡大橋",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "mahimahi",
+      "name": "マヒマヒリゾート＆スパ",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "zatou",
+      "name": "ザトウマーケット",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chozame",
+      "name": "チョウザメ造船",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "amabi",
+      "name": "海女美術大学",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "sumeshi",
+      "name": "スメーシーワールド",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "hirame",
+      "name": "ヒラメが丘団地",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "kusaya",
+      "name": "クサヤ温泉",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "manta",
+      "name": "マンタマリア号",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "nampla",
+      "name": "ナンプラー遺跡",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "taraport",
+      "name": "タラポートショッピングパーク",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "kombu",
+      "name": "コンブトラック",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "takaashi",
+      "name": "タカアシ経済特区",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "ohyo",
+      "name": "オヒョウ海運",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "negitoro",
+      "name": "ネギトロ炭鉱",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "baigai",
+      "name": "バイガイ亭",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "kajiki",
+      "name": "カジキ空港",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "ryugu",
+      "name": "リュウグウターミナル",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "decaline",
+      "name": "デカライン高架下",
+      "category": "バトルステージ",
+      "status": "reference",
+      "sourceId": "statink-stage-api",
+      "checkedAt": "2026-12-22"
+    }
+  ]
+}
