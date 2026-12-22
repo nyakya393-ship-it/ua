@@ -13,9 +13,9 @@ export default function GearSimulator({build,setBuild,builds,weapons,onSave,onDe
  const duplicate=()=>{const copy={...build,id:crypto.randomUUID(),name:build.name+' のコピー',slots:build.slots.map(s=>({...s,id:s.id,abilities:[...s.abilities]})),updatedAt:new Date().toISOString()};setBuild(copy)};
  const compared=useMemo(()=>builds.filter(b=>selected.includes(b.id)),[builds,selected]);
  const totalsFor=(target:Build)=>{const map=new Map<string,number>();target.slots.forEach(slot=>slot.abilities.forEach((ability,index)=>{if(ability)map.set(ability,(map.get(ability)??0)+(index===0?10:3))}));return map};
+ const abilityTotals=useMemo(()=>{const totals=new Map<string,number>();build.slots.forEach(slot=>slot.abilities.forEach((ability,index)=>{if(ability)totals.set(ability,(totals.get(ability)??0)+(index===0?10:3))}));return [...totals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'))},[build]);
  const compareTotals=useMemo(()=>compareBuild?totalsFor(compareBuild):new Map<string,number>(),[compareBuild]);
  const comparisonAbilities=useMemo(()=>[...new Set([...abilityTotals.map(([name])=>name),...compareTotals.keys()])].sort((a,b)=>a.localeCompare(b,'ja')),[abilityTotals,compareTotals]);
- const abilityTotals=useMemo(()=>{const totals=new Map<string,number>();build.slots.forEach(slot=>slot.abilities.forEach((ability,index)=>{if(ability)totals.set(ability,(totals.get(ability)??0)+(index===0?10:3))}));return [...totals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'))},[build]);
  const effects=useMemo(()=>calculateGearEffects(new Map(abilityTotals),weight),[abilityTotals,weight]);
  const clearSlot=(slotId:string)=>setBuild(b=>({...b,slots:b.slots.map(slot=>slot.id===slotId?{...slot,abilities:slot.abilities.map(()=> '')}:slot)}));
  return <section className="stack gear-simulator">
