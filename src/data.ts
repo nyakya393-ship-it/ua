@@ -44,7 +44,7 @@ export async function getItems(key: DataKey): Promise<Item[]> {
 type StatInkWeapon = {
   key?: string;
   name?: { ja_JP?: string };
-  type?: { name?: { ja_JP?: string } };
+  type?: { name?: { ja_JP?: string; en_US?: string } };
   matching_range?: number;
   sub?: { name?: { ja_JP?: string } };
   special?: { name?: { ja_JP?: string } };
@@ -67,6 +67,9 @@ function normalizeWeapons(records: StatInkWeapon[]): Item[] {
       id,
       name,
       weaponType: record.type?.name?.ja_JP ?? '',
+      imageUrl: record.type?.name?.en_US && id
+        ? `https://stat.ink/assets/jvsjc2godkuygl5turdckfa764fa2uvg/s5rlckbi/${encodeURIComponent(record.type.name.en_US)}/${encodeURIComponent(id)}.png?v=1783135465`
+        : undefined,
       sub: record.sub?.name?.ja_JP ?? '',
       special: record.special?.name?.ja_JP ?? '',
       range: typeof record.matching_range === 'number' ? record.matching_range : undefined,
