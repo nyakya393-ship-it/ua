@@ -45,5 +45,15 @@
     "reuseStatus": "reference-only-pending-permission-review",
     "checkedAt": "2026-12-22",
     "notes": "2026-12-16更新、Ver.12.0.0時点の一覧。今回登録した23件のブキ名・ブキ種・サブ・スペシャルの照合に参照。性能値や画像は取り込んでいない。再配布条件を確認するまで参照情報として扱う。"
+  },
+  {
+    "id": "statink-stage-api",
+    "name": "stat.ink API - Splatoon 3 ステージデータ",
+    "url": "https://stat.ink/api-info/stage3?_lang_=ja-JP",
+    "type": "community-data-api",
+    "licenseStatus": "cc-by-4.0",
+    "reuseStatus": "attribution-required",
+    "checkedAt": "2026-12-22",
+    "notes": "バトルステージ名と内部キーの参照に使用。ステージ画像・全体マップ・説明文は取り込んでいない。出典ページにCC BY 4.0の表示があるため、出典表記を付けて利用。"
   }
 ]
