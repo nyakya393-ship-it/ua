@@ -1,12 +1,13 @@
-import{useMemo,useState}from'react';
+import{useEffect,useMemo,useState}from'react';
 import{Heart,Search,X,Info,ChevronLeft,ChevronRight}from'lucide-react';
 import type{Item}from'../../types';
 type Weapon=Item&{weaponType?:string;sub?:string;special?:string;damage?:string|number;range?:string|number;paint?:string;description?:string;image?:string;imageUrl?:string;sourceId?:string;checkedAt?:string};
-type Props={items:Item[];favorites:string[];onFavorite:(id:string)=>void;loadMessage?:string;onReload?:()=>void};
+type Props={items:Item[];favorites:string[];onFavorite:(id:string)=>void;loadMessage?:string;onReload?:()=>void;initialDetailId?:string|null;onInitialDetailOpened?:()=>void};
 const statusText:Record<string,string>={verified:'確認済み',reference:'参照データ・要再確認',unverified:'未確認',unavailable:'利用不可'};
-export default function WeaponCatalog({items,favorites,onFavorite,loadMessage='',onReload}:Props){
+export default function WeaponCatalog({items,favorites,onFavorite,loadMessage='',onReload,initialDetailId,onInitialDetailOpened}:Props){
  const[query,setQuery]=useState('');const[type,setType]=useState('すべて');const[sub,setSub]=useState('すべて');const[special,setSpecial]=useState('すべて');const[onlyFav,setOnlyFav]=useState(false);const[view,setView]=useState<'card'|'list'>('card');const[detail,setDetail]=useState<Weapon|null>(null);const[compare,setCompare]=useState<string[]>([]);const[showCompare,setShowCompare]=useState(false);
  const weapons=items as Weapon[];
+ useEffect(()=>{if(!initialDetailId)return;const target=weapons.find(w=>w.id===initialDetailId);if(target){setDetail(target);onInitialDetailOpened?.()}},[initialDetailId,weapons,onInitialDetailOpened]);
  const types=useMemo(()=>['すべて',...new Set(weapons.map(w=>w.weaponType).filter((x):x is string=>!!x))],[weapons]);
  const subs=useMemo(()=>['すべて',...new Set(weapons.map(w=>w.sub).filter((x):x is string=>!!x))],[weapons]);
  const specials=useMemo(()=>['すべて',...new Set(weapons.map(w=>w.special).filter((x):x is string=>!!x))],[weapons]);
