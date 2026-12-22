@@ -1,7 +1,240 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "0.1.0",
+  "dataVersion": "0.2.0",
   "updatedAt": "2026-12-22",
-  "sourceIds": [],
-  "items": []
+  "sourceIds": [
+    "gamedictionaly-weapon-list"
+  ],
+  "items": [
+    {
+      "id": "wakaba",
+      "name": "わかばシューター",
+      "weaponType": "シューター",
+      "sub": "スプラッシュボム",
+      "special": "グレートバリア",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "splattershot",
+      "name": "スプラシューター",
+      "weaponType": "シューター",
+      "sub": "キューバンボム",
+      "special": "ウルトラショット",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "promodeler-mg",
+      "name": "プロモデラーMG",
+      "weaponType": "シューター",
+      "sub": "タンサンボム",
+      "special": "サメライド",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "momiji",
+      "name": "もみじシューター",
+      "weaponType": "シューター",
+      "sub": "トーピード",
+      "special": "ホップソナー",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "nzap85",
+      "name": "N-ZAP85",
+      "weaponType": "シューター",
+      "sub": "キューバンボム",
+      "special": "エナジースタンド",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "bold",
+      "name": "ボールドマーカー",
+      "weaponType": "シューター",
+      "sub": "カーリングボム",
+      "special": "ウルトラハンコ",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "prime",
+      "name": "プライムシューター",
+      "weaponType": "シューター",
+      "sub": "ラインマーカー",
+      "special": "カニタンク",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "charger",
+      "name": "スプラチャージャー",
+      "weaponType": "チャージャー",
+      "sub": "スプラッシュボム",
+      "special": "キューインキ",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "squick",
+      "name": "スクイックリンα",
+      "weaponType": "チャージャー",
+      "sub": "ポイントセンサー",
+      "special": "グレートバリア",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "hot-blaster",
+      "name": "ホットブラスター",
+      "weaponType": "ブラスター",
+      "sub": "ロボットボム",
+      "special": "グレートバリア",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "rapid-blaster",
+      "name": "ラピッドブラスター",
+      "weaponType": "ブラスター",
+      "sub": "トラップ",
+      "special": "トリプルトルネード",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "splat-maneuver",
+      "name": "スプラマニューバー",
+      "weaponType": "マニューバー",
+      "sub": "キューバンボム",
+      "special": "カニタンク",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "dual-sweeper",
+      "name": "デュアルスイーパー",
+      "weaponType": "マニューバー",
+      "sub": "スプラッシュボム",
+      "special": "ホップソナー",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "bucket",
+      "name": "バケットスロッシャー",
+      "weaponType": "スロッシャー",
+      "sub": "スプラッシュボム",
+      "special": "トリプルトルネード",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "hissen",
+      "name": "ヒッセン",
+      "weaponType": "スロッシャー",
+      "sub": "ポイズンミスト",
+      "special": "ジェットパック",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "barrel",
+      "name": "バレルスピナー",
+      "weaponType": "スピナー",
+      "sub": "スプリンクラー",
+      "special": "ホップソナー",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "splat-spinner",
+      "name": "スプラスピナー",
+      "weaponType": "スピナー",
+      "sub": "クイックボム",
+      "special": "ウルトラハンコ",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "splat-roller",
+      "name": "スプラローラー",
+      "weaponType": "ローラー",
+      "sub": "カーリングボム",
+      "special": "グレートバリア",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "carbon",
+      "name": "カーボンローラー",
+      "weaponType": "ローラー",
+      "sub": "ロボットボム",
+      "special": "ショクワンダー",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "parashelter",
+      "name": "パラシェルター",
+      "weaponType": "シェルター",
+      "sub": "スプリンクラー",
+      "special": "トリプルトルネード",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "splat-stringer",
+      "name": "トライストリンガー",
+      "weaponType": "ストリンガー",
+      "sub": "ポイズンミスト",
+      "special": "メガホンレーザー5.1ch",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "drive-wiper",
+      "name": "ドライブワイパー",
+      "weaponType": "ワイパー",
+      "sub": "トーピード",
+      "special": "ウルトラハンコ",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "octobrush",
+      "name": "パブロ",
+      "weaponType": "フデ",
+      "sub": "スプラッシュボム",
+      "special": "メガホンレーザー5.1ch",
+      "status": "reference",
+      "sourceId": "gamedictionaly-weapon-list",
+      "checkedAt": "2026-12-22"
+    }
+  ]
 }
