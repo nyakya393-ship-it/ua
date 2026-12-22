@@ -10,7 +10,8 @@ const db = () => openDB('splatoon-utility', 2, {
 
 export async function readData(): Promise<UserData> {
   try {
-    const saved = await (await db()).get('userData', 'root') as UserData | undefined;\n    return { ...fresh(), ...saved, recentFeatures: saved?.recentFeatures ?? [], calculations: saved?.calculations ?? [] };
+    const saved = await (await db()).get('userData', 'root') as UserData | undefined;
+    return { ...fresh(), ...saved, recentFeatures: saved?.recentFeatures ?? [], calculations: saved?.calculations ?? [] };
   } catch {
     return fresh();
   }
