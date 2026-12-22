@@ -196,3 +196,10 @@
 
 .roulette-result-art img{width:min(82%,520px);height:clamp(170px,25vw,280px);object-fit:contain;filter:drop-shadow(0 12px 14px #0002)}
 .weapon-image-missing{display:grid;place-items:center;width:100%;height:100%;min-height:190px;color:var(--muted);font-size:12px;font-weight:700}
+
+.weapon-card{cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.weapon-card:hover,.weapon-card:focus-visible{border-color:var(--orange);box-shadow:0 7px 22px #00000012;outline:none;transform:translateY(-2px)}
+.weapon-card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.weapon-art{overflow:hidden}
+.weapon-art img{display:block;width:100%;height:100%;object-fit:contain;padding:3px}
+.weapon-detail-art-large img{width:min(72%,390px);height:clamp(150px,24vw,250px);object-fit:contain;filter:drop-shadow(0 12px 14px #0002)}
