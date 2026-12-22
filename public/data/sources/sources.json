@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "nintendo-official",
+    "name": "Nintendo公式 Splatoon 3 武器・ギア情報",
+    "url": "https://splatoon.nintendo.com/en/weapons/",
+    "type": "official-reference",
+    "licenseStatus": "terms-not-reviewed",
+    "reuseStatus": "reference-only",
+    "notes": "ブキ種やサブ・スペシャルの概要確認用。ページ内画像・文章の転載許可を意味しない。"
+  },
+  {
+    "id": "inkipedia-weapons",
+    "name": "Inkipedia - List of main weapons in Splatoon 3",
+    "url": "https://splatoonwiki.org/wiki/List_of_main_weapons_in_Splatoon_3",
+    "type": "community-reference",
+    "licenseStatus": "text-cc-by-sa-4.0",
+    "reuseStatus": "candidate-requires-attribution-and-sharealike",
+    "notes": "Inkipediaの文章はCC BY-SA 4.0。画像・メディアは個別ライセンスの確認が必要。データ採用時は該当ページ・履歴・必要な帰属表示を記録する。"
+  },
+  {
+    "id": "leanny-database",
+    "name": "Leanny - Splatoon 3 Weapon and Gear Database",
+    "url": "https://leanny.github.io/splat3/",
+    "type": "community-database",
+    "licenseStatus": "not-found",
+    "reuseStatus": "not-approved",
+    "notes": "参照候補。確認時点でリポジトリに明示的なLICENSEファイルを確認できなかったため、再配布可能なデータソースとしては扱わない。"
+  }
+]
