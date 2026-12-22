@@ -1,1 +1,14 @@
-{"schemaVersion":1,"dataVersion":"0.1.0","status":"empty","note":"ゲームデータは出典・利用条件・内容の確認後に追加します。"}
+{
+  "formatVersion": 1,
+  "dataVersion": "0.1.0",
+  "gameVersion": null,
+  "updatedAt": "2026-12-22",
+  "datasets": {
+    "weapons": {
+      "path": "weapons/weapons.json",
+      "count": 0,
+      "status": "empty",
+      "sourceIds": []
+    }
+  }
+}
