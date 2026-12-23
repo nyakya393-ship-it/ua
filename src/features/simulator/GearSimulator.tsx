@@ -1,9 +1,36 @@
-import{useMemo,useState}from'react';import{Copy,GitCompare,Save,Trash2,X}from'lucide-react';import type{Build,Item,Slot}from'../../types';import{calculateGearEffects,type WeaponWeight}from'./gearEffects';
+import{useMemo,useState}from'react';import{Copy,Download,GitCompare,Save,Trash2,X}from'lucide-react';import type{Build,Item,Slot}from'../../types';import{calculateGearEffects,type WeaponWeight}from'./gearEffects';
 type Weapon=Item&{weaponType?:string;sub?:string;special?:string;range?:number|string;imageUrl?:string};
 type Props={build:Build;setBuild:(value:Build|((old:Build)=>Build))=>void;builds:Build[];weapons:Item[];onSave:()=>void;onDelete:(id:string)=>void};
 const common=['インク効率アップ（メイン）','インク効率アップ（サブ）','インク回復力アップ','ヒト移動速度アップ','イカダッシュ速度アップ','スペシャル増加量アップ','スペシャル減少量ダウン','スペシャル性能アップ','復活時間短縮','スーパージャンプ時間短縮','サブ性能アップ','相手インク影響軽減','サブ影響軽減','アクション強化'];
 const mainOnly=['スタートダッシュ','ラストスパート','逆境強化','カムバック','イカニンジャ','リベンジ','サーマルインク','ペナルティアップ','追加ギアパワー倍化','受け身術','対物攻撃力アップ','ステルスジャンプ'];
 const gp=(s:Slot)=>s.abilities.reduce((n,a,i)=>n+(a?(i===0?10:3):0),0);
+const downloadBuildImage=(build:Build,weapon:Weapon|undefined,abilityTotals:[string,number][])=>{
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1500;
+ const ctx=canvas.getContext('2d');if(!ctx)throw new Error('画像を作成できません');
+ const round=(x:number,y:number,w:number,h:number,r:number,color:string)=>{ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+ ctx.fillStyle='#171b2b';ctx.fillRect(0,0,1200,1500);
+ round(54,54,1092,1392,34,'#242a3d');
+ ctx.fillStyle='#ff874d';ctx.font='800 28px sans-serif';ctx.fillText('SPLATOON UTILITY',96,118);
+ ctx.fillStyle='#ffffff';ctx.font='800 54px sans-serif';ctx.fillText('GEAR BUILD',96,205);
+ ctx.fillStyle='#c8cede';ctx.font='500 30px sans-serif';ctx.fillText(build.name.slice(0,28)||'ギア構成',96,265);
+ ctx.fillStyle='#ffb45d';ctx.font='800 76px sans-serif';ctx.fillText(String(build.slots.reduce((n,s)=>n+gp(s),0))+' GP',96,365);
+ ctx.fillStyle='#aeb8cc';ctx.font='24px sans-serif';ctx.fillText('/ 57 GP',400,362);
+ if(weapon){ctx.fillStyle='#ffffff';ctx.font='600 26px sans-serif';ctx.fillText('ブキ：'+weapon.name.slice(0,28),96,425)}
+ let y=485;
+ for(const [i,slot] of build.slots.entries()){
+  round(90,y,1020,210,20,'#30384e');
+  ctx.fillStyle='#ffb45d';ctx.font='700 22px sans-serif';ctx.fillText(['HEAD','CLOTHES','SHOES'][i]+'  /  '+slot.label,124,y+48);
+  ctx.fillStyle='#ffffff';ctx.font='700 28px sans-serif';ctx.fillText(gp(slot)+' GP',930,y+48);
+  slot.abilities.forEach((ability,index)=>{const text=ability||'未設定';const col=index%2,row=Math.floor(index/2);const bx=124+col*485,by=y+91+row*48;ctx.fillStyle=index===0?'#ffe0bd':'#cbd5e8';ctx.font='500 22px sans-serif';ctx.fillText((index===0?'M  ':'S  ')+text.slice(0,24),bx,by)});
+  y+=230;
+ }
+ round(90,y+4,1020,abilityTotals.length?Math.min(abilityTotals.length*47+78,400):130,20,'#30384e');
+ ctx.fillStyle='#ffb45d';ctx.font='700 25px sans-serif';ctx.fillText('ABILITY TOTALS',124,y+49);
+ if(abilityTotals.length){abilityTotals.slice(0,6).forEach(([name,value],i)=>{const yy=y+96+i*47;ctx.fillStyle='#ffffff';ctx.font='500 22px sans-serif';ctx.fillText(name.slice(0,22),124,yy);ctx.fillStyle='#ffbd76';ctx.font='700 22px sans-serif';ctx.fillText(value+' GP',930,yy)})}else{ctx.fillStyle='#c8cede';ctx.font='22px sans-serif';ctx.fillText('ギアパワー未設定',124,y+100)}
+ ctx.fillStyle='#aeb8cc';ctx.font='20px sans-serif';ctx.fillText('Created with Splatoon Utility  •  GP: Main 10 / Sub 3',96,1392);
+ canvas.toBlob(blob=>{if(!blob)throw new Error('画像の書き出しに失敗しました');const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='gear-build-'+new Date().toISOString().slice(0,10)+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png');
+};
+
 export default function GearSimulator({build,setBuild,builds,weapons,onSave,onDelete}:Props){
  const[selected,setSelected]=useState<string[]>([]);const[compareOpen,setCompareOpen]=useState(false);const[weight,setWeight]=useState<WeaponWeight>('middle');const[compareBuildId,setCompareBuildId]=useState('');
  const weaponList=weapons as Weapon[];const selectedWeapon=weaponList.find(w=>w.id===build.weaponId);const compareBuild=builds.find(b=>b.id===compareBuildId);
@@ -21,7 +48,7 @@ export default function GearSimulator({build,setBuild,builds,weapons,onSave,onDe
  return <section className="stack gear-simulator">
   <div className="gear-sim-intro"><div><small>GEAR POWER BUILDER</small><h2>ギア構成を組み立てよう</h2><p>3つのギアにメイン・サブ能力をセットして、GPを自動集計。</p></div><div className="gear-total"><small>合計ギアパワー</small><b>{total}<i> / 57 GP</i></b></div></div>
   <section className="gear-weapon-context"><div className="gear-weapon-title"><div><small>WEAPON CONTEXT</small><h3>分析するブキ</h3></div><span>ブキ別の効果分析に使用</span></div><select value={build.weaponId??''} onChange={e=>setBuild(b=>({...b,weaponId:e.target.value||undefined}))}><option value="">ブキを選択（任意）</option>{weaponList.map(w=><option value={w.id} key={w.id}>{w.name}</option>)}</select>{selectedWeapon&&<div className="gear-weapon-selected">{selectedWeapon.imageUrl&&<img src={selectedWeapon.imageUrl} alt=""/>}<div><b>{selectedWeapon.name}</b><small>{selectedWeapon.weaponType??'ブキ種未登録'} ・ サブ：{selectedWeapon.sub??'未登録'} ・ スペシャル：{selectedWeapon.special??'未登録'}</small></div><button type="button" onClick={()=>setBuild(b=>({...b,weaponId:undefined}))}>解除</button></div>}<p>選択したブキのキット情報を表示します。ブキ別の基礎性能データが未確認の項目は、推測で数値計算しません。</p></section>
-  <div className="gear-build-toolbar"><label className="field">構成名<input value={build.name} onChange={e=>setName(e.target.value)} maxLength={40}/></label><div className="gear-actions"><button className="primary" onClick={onSave}><Save size={16}/>保存</button><button className="secondary" onClick={duplicate}><Copy size={16}/>複製</button></div></div>
+  <div className="gear-build-toolbar"><label className="field">構成名<input value={build.name} onChange={e=>setName(e.target.value)} maxLength={40}/></label><div className="gear-actions"><button className="primary" onClick={onSave}><Save size={16}/>保存</button><button className="secondary" onClick={duplicate}><Copy size={16}/>複製</button><button className="secondary" onClick={()=>{try{downloadBuildImage(build,selectedWeapon,abilityTotals)}catch{alert("画像を書き出せませんでした。もう一度お試しください。")}}}><Download size={16}/>画像で共有</button></div></div>
   <div className="gear-slots">{build.slots.map((slot,index)=><article className={'gear-piece gear-piece-'+slot.id} key={slot.id}>
    <div className="gear-piece-head"><div className="gear-piece-icon">{index===0?'HEAD':index===1?'CLOTHES':'SHOES'}</div><div><small>GEAR {String(index+1).padStart(2,'0')}</small><h3>{slot.label}</h3></div><b>{gp(slot)} <small>GP</small></b><button className="gear-clear" type="button" onClick={()=>clearSlot(slot.id)} aria-label={slot.label+'のギアパワーをクリア'}>クリア</button></div>
    <div className="gear-ability-grid">{slot.abilities.map((ability,i)=><label className={'gear-ability '+(i===0?'main-ability':'sub-ability')} key={i}><span>{i===0?'メインギアパワー':'サブギアパワー'} <b>+{i===0?10:3} GP</b></span><select value={ability} onChange={e=>setAbility(slot.id,i,e.target.value)}><option value="">未設定</option>{(i===0?[...common,...mainOnly]:common).map(x=><option key={x} value={x}>{x}</option>)}</select></label>)}</div>
