@@ -5,7 +5,7 @@ const common=['インク効率アップ（メイン）','インク効率アッ�
 const mainOnly=['スタートダッシュ','ラストスパート','逆境強化','カムバック','イカニンジャ','リベンジ','サーマルインク','ペナルティアップ','追加ギアパワー倍化','受け身術','対物攻撃力アップ','ステルスジャンプ'];
 const gp=(s:Slot)=>s.abilities.reduce((n,a,i)=>n+(a?(i===0?10:3):0),0);
 const downloadBuildImage=(build:Build,weapon:Weapon|undefined,abilityTotals:[string,number][])=>{
- const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1500;
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1650;
  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('画像を作成できません');
  const round=(x:number,y:number,w:number,h:number,r:number,color:string)=>{ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
  ctx.fillStyle='#171b2b';ctx.fillRect(0,0,1200,1500);
@@ -27,8 +27,8 @@ const downloadBuildImage=(build:Build,weapon:Weapon|undefined,abilityTotals:[str
  round(90,y+4,1020,abilityTotals.length?Math.min(abilityTotals.length*47+78,400):130,20,'#30384e');
  ctx.fillStyle='#ffb45d';ctx.font='700 25px sans-serif';ctx.fillText('ABILITY TOTALS',124,y+49);
  if(abilityTotals.length){abilityTotals.slice(0,6).forEach(([name,value],i)=>{const yy=y+96+i*47;ctx.fillStyle='#ffffff';ctx.font='500 22px sans-serif';ctx.fillText(name.slice(0,22),124,yy);ctx.fillStyle='#ffbd76';ctx.font='700 22px sans-serif';ctx.fillText(value+' GP',930,yy)})}else{ctx.fillStyle='#c8cede';ctx.font='22px sans-serif';ctx.fillText('ギアパワー未設定',124,y+100)}
- ctx.fillStyle='#aeb8cc';ctx.font='20px sans-serif';ctx.fillText('Created with Splatoon Utility  •  GP: Main 10 / Sub 3',96,1392);
- canvas.toBlob(blob=>{if(!blob)throw new Error('画像の書き出しに失敗しました');const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='gear-build-'+new Date().toISOString().slice(0,10)+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png');
+ ctx.fillStyle='#aeb8cc';ctx.font='20px sans-serif';ctx.fillText('Created with Splatoon Utility  •  GP: Main 10 / Sub 3',96,1580);
+ canvas.toBlob(blob=>{if(!blob){alert('画像の書き出しに失敗しました。');return}const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='gear-build-'+new Date().toISOString().slice(0,10)+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png');
 };
 
 export default function GearSimulator({build,setBuild,builds,weapons,onSave,onDelete}:Props){
